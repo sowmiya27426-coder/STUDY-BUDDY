@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Motivation - Study Buddy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .quote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .quote-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .quote-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .quote-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .quote-category {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .category-focus {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+
+        .category-resilience {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--secondary);
+        }
+
+        .category-balance {
+            background: rgba(236, 72, 153, 0.1);
+            color: var(--accent);
+        }
+
+        .category-growth {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .category-rest {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .quote-text {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+            padding: 0.5rem;
+        }
+
+        .action-btn:hover {
+            color: var(--primary);
+        }
+
+        .action-btn.liked {
+            color: var(--accent);
+        }
+
+        .random-quote-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .random-quote-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-tab {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: white;
+            color: var(--primary);
+            border-color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .modal-quote {
+            font-size: 2rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .modal-author {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .quote-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .random-quote-btn {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.75rem 1.5rem;
+            }
+
+            .modal-quote {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Daily Fuel for Your Mind</h1>
+            <p>Wisdom from students, scientists, and those who've walked the path before you</p>
+        </header>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All Quotes</button>
+            <button class="filter-tab" data-filter="focus">Focus</button>
+            <button class="filter-tab" data-filter="resilience">Resilience</button>
+            <button class="filter-tab" data-filter="balance">Balance</button>
+            <button class="filter-tab" data-filter="growth">Growth</button>
+            <button class="filter-tab" data-filter="rest">Rest</button>
+        </div>
+
+        <div class="quote-grid" id="quoteGrid">
+            <!-- Focus Quotes -->
+            <div class="quote-card" data-category="focus">
+                <span class="quote-icon">🎯</span>
+                <span class="quote-category category-focus">Focus</span>
+                <p class="quote-text">"You don't have to see the whole staircase. Just take the first step."</p>
+                <p class="quote-author">— Martin Luther King Jr.</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="focus">
+                <span class="quote-icon">🔥</span>
+                <span class="quote-category category-focus">Focus</span>
+                <p class="quote-text">"The secret of getting ahead is getting started. The secret of getting started is breaking complex tasks into small manageable steps."</p>
+                <p class="quote-author">— Mark Twain</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="focus">
+                <span class="quote-icon">⚡</span>
+                <span class="quote-category category-focus">Focus</span>
+                <p class="quote-text">"Amateurs sit and wait for inspiration. The rest of us just get up and go to work."</p>
+                <p class="quote-author">— Stephen King</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resilience Quotes -->
+            <div class="quote-card" data-category="resilience">
+                <span class="quote-icon">💪</span>
+                <span class="quote-category category-resilience">Resilience</span>
+                <p class="quote-text">"It's not that I'm so smart, it's just that I stay with problems longer."</p>
+                <p class="quote-author">— Albert Einstein</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="resilience">
+                <span class="quote-icon">🌱</span>
+                <span class="quote-category category-resilience">Resilience</span>
+                <p class="quote-text">"The only way to do great work is to love what you do. If you haven't found it yet, keep looking."</p>
+                <p class="quote-author">— Steve Jobs</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="resilience">
+                <span class="quote-icon">🎖️</span>
+                <span class="quote-category category-resilience">Resilience</span>
+                <p class="quote-text">"Success is not final, failure is not fatal: it is the courage to continue that counts."</p>
+                <p class="quote-author">— Winston Churchill</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <!-- Balance Quotes -->
+            <div class="quote-card" data-category="balance">
+                <span class="quote-icon">⚖️</span>
+                <span class="quote-category category-balance">Balance</span>
+                <p class="quote-text">"Rest is not idleness. Sometimes lying on the grass under a tree on a summer's day is the most productive thing a person can do."</p>
+                <p class="quote-author">— John Lubbock</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="balance">
+                <span class="quote-icon">🌊</span>
+                <span class="quote-category category-balance">Balance</span>
+                <p class="quote-text">"Almost everything will work again if you unplug it for a few minutes, including you."</p>
+                <p class="quote-author">— Anne Lamott</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="balance">
+                <span class="quote-icon">🧘</span>
+                <span class="quote-category category-balance">Balance</span>
+                <p class="quote-text">"Take care of your body. It's the only place you have to live."</p>
+                <p class="quote-author">— Jim Rohn</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <!-- Growth Quotes -->
+            <div class="quote-card" data-category="growth">
+                <span class="quote-icon">📚</span>
+                <span class="quote-category category-growth">Growth</span>
+                <p class="quote-text">"Education is not the filling of a pail, but the lighting of a fire."</p>
+                <p class="quote-author">— William Butler Yeats</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="growth">
+                <span class="quote-icon">🚀</span>
+                <span class="quote-category category-growth">Growth</span>
+                <p class="quote-text">"The expert in anything was once a beginner. Don't be afraid to be a beginner."</p>
+                <p class="quote-author">— Study Buddy Community</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="growth">
+                <span class="quote-icon">🎓</span>
+                <span class="quote-category category-growth">Growth</span>
+                <p class="quote-text">"Learning is not attained by chance. It must be sought for with ardor and attended to with diligence."</p>
+                <p class="quote-author">— Abigail Adams</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rest Quotes -->
+            <div class="quote-card" data-category="rest">
+                <span class="quote-icon">😴</span>
+                <span class="quote-category category-rest">Rest</span>
+                <p class="quote-text">"Sleep is the best meditation. Your brain doesn't come with a manual, but it does come with a reset button."</p>
+                <p class="quote-author">— Neuroscience Research</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="rest">
+                <span class="quote-icon">🌙</span>
+                <span class="quote-category category-rest">Rest</span>
+                <p class="quote-text">"You can't pour from an empty cup. Take care of yourself first."</p>
+                <p class="quote-author">— Self-Care Wisdom</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="rest">
+                <span class="quote-icon">☕</span>
+                <span class="quote-category category-rest">Rest</span>
+                <p class="quote-text">"Burnout is not a badge of honor. It's a sign you need to recalibrate."</p>
+                <p class="quote-author">— Study Buddy Insights</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <!-- Additional Powerful Quotes -->
+            <div class="quote-card" data-category="focus">
+                <span class="quote-icon">🎯</span>
+                <span class="quote-category category-focus">Focus</span>
+                <p class="quote-text">"Your 4 AM study session won't help if your brain is running on 4 hours of sleep. Work smarter, not desperately."</p>
+                <p class="quote-author">— Study Buddy Philosophy</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="resilience">
+                <span class="quote-icon">💎</span>
+                <span class="quote-category category-resilience">Resilience</span>
+                <p class="quote-text">"A bad grade is not a statement about your worth. It's feedback about your approach."</p>
+                <p class="quote-author">— Growth Mindset</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="quote-card" data-category="balance">
+                <span class="quote-icon">🌈</span>
+                <span class="quote-category category-balance">Balance</span>
+                <p class="quote-text">"You're not a robot optimizing for productivity. You're a human being optimizing for a life worth living."</p>
+                <p class="quote-author">— Study Buddy Manifesto</p>
+                <div class="actions">
+                    <button class="action-btn like-btn">
+                        <span>❤️</span> Like
+                    </button>
+                    <button class="action-btn share-btn">
+                        <span>📤</span> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="random-quote-btn" id="randomBtn">✨ Random Motivation</button>
+
+    <!-- Modal for Random Quote -->
+    <div class="modal" id="quoteModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">×</button>
+            <p class="modal-quote" id="modalQuoteText"></p>
+            <p class="modal-author" id="modalQuoteAuthor"></p>
+            <button class="modal-btn" id="anotherQuote">Another One</button>
+        </div>
+    </div>
+
+    <script>
+        // All quotes data
+        const quotes = [
+            { text: "You don't have to see the whole staircase. Just take the first step.", author: "Martin Luther King Jr.", category: "focus" },
+            { text: "The secret of getting ahead is getting started. The secret of getting started is breaking complex tasks into small manageable steps.", author: "Mark Twain", category: "focus" },
+            { text: "Amateurs sit and wait for inspiration. The rest of us just get up and go to work.", author: "Stephen King", category: "focus" },
+            { text: "It's not that I'm so smart, it's just that I stay with problems longer.", author: "Albert Einstein", category: "resilience" },
+            { text: "The only way to do great work is to love what you do. If you haven't found it yet, keep looking.", author: "Steve Jobs", category: "resilience" },
+            { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill", category: "resilience" },
+            { text: "Rest is not idleness. Sometimes lying on the grass under a tree on a summer's day is the most productive thing a person can do.", author: "John Lubbock", category: "balance" },
+            { text: "Almost everything will work again if you unplug it for a few minutes, including you.", author: "Anne Lamott", category: "balance" },
+            { text: "Take care of your body. It's the only place you have to live.", author: "Jim Rohn", category: "balance" },
+            { text: "Education is not the filling of a pail, but the lighting of a fire.", author: "William Butler Yeats", category: "growth" },
+            { text: "The expert in anything was once a beginner. Don't be afraid to be a beginner.", author: "Study Buddy Community", category: "growth" },
+            { text: "Learning is not attained by chance. It must be sought for with ardor and attended to with diligence.", author: "Abigail Adams", category: "growth" },
+            { text: "Sleep is the best meditation. Your brain doesn't come with a manual, but it does come with a reset button.", author: "Neuroscience Research", category: "rest" },
+            { text: "You can't pour from an empty cup. Take care of yourself first.", author: "Self-Care Wisdom", category: "rest" },
+            { text: "Burnout is not a badge of honor. It's a sign you need to recalibrate.", author: "Study Buddy Insights", category: "rest" },
+            { text: "Your 4 AM study session won't help if your brain is running on 4 hours of sleep. Work smarter, not desperately.", author: "Study Buddy Philosophy", category: "focus" },
+            { text: "A bad grade is not a statement about your worth. It's feedback about your approach.", author: "Growth Mindset", category: "resilience" },
+            { text: "You're not a robot optimizing for productivity. You're a human being optimizing for a life worth living.", author: "Study Buddy Manifesto", category: "balance" }
+        ];
+
+        // Filter functionality
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const quoteCards = document.querySelectorAll('.quote-card');
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                filterTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const filter = tab.dataset.filter;
+
+                quoteCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Like functionality
+        document.querySelectorAll('.like-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                btn.classList.toggle('liked');
+            });
+        });
+
+        // Share functionality
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = btn.closest('.quote-card');
+                const quoteText = card.querySelector('.quote-text').textContent;
+                const author = card.querySelector('.quote-author').textContent;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Study Buddy Motivation',
+                        text: `${quoteText}\n${author}`
+                    });
+                } else {
+                    // Fallback: copy to clipboard
+                    navigator.clipboard.writeText(`${quoteText}\n${author}`);
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '<span>✓</span> Copied!';
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                    }, 2000);
+                }
+            });
+        });
+
+        // Random quote modal
+        const modal = document.getElementById('quoteModal');
+        const randomBtn = document.getElementById('randomBtn');
+        const closeModal = document.getElementById('closeModal');
+        const anotherQuote = document.getElementById('anotherQuote');
+        const modalQuoteText = document.getElementById('modalQuoteText');
+        const modalQuoteAuthor = document.getElementById('modalQuoteAuthor');
+
+        function showRandomQuote() {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            modalQuoteText.textContent = `"${randomQuote.text}"`;
+            modalQuoteAuthor.textContent = `— ${randomQuote.author}`;
+            modal.classList.add('active');
+        }
+
+        randomBtn.addEventListener('click', showRandomQuote);
+        anotherQuote.addEventListener('click', showRandomQuote);
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Add smooth transitions to cards
+        quoteCards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                card.style.transition = 'all 0.3s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 50);
+        });
+    </script>
+</body>
+</html>

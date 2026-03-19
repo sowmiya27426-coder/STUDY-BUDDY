@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Productivity Books</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid white;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: white;
+            color: #667eea;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .book-card.hidden {
+            display: none;
+        }
+        
+        .book-title {
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .book-author {
+            color: #666;
+            font-size: 1em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .book-description {
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        .book-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+        
+        .tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .rating {
+            color: #f39c12;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Best Productivity Books</h1>
+        <p class="subtitle">Curated list of top-rated books to help you work smarter and achieve more</p>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Books</button>
+            <button class="filter-btn" data-filter="habits">Habits & Systems</button>
+            <button class="filter-btn" data-filter="focus">Focus & Deep Work</button>
+            <button class="filter-btn" data-filter="time">Time Management</button>
+            <button class="filter-btn" data-filter="mindset">Mindset & Balance</button>
+        </div>
+        
+        <div class="books-grid" id="booksGrid">
+            <!-- Book 1 -->
+            <div class="book-card" data-category="habits">
+                <div class="book-title">Atomic Habits</div>
+                <div class="book-author">by James Clear</div>
+                <div class="rating">⭐ 4.32 / 5</div>
+                <div class="book-description">
+                    Learn how tiny changes lead to remarkable results. This book breaks down the science of habit formation and shows you how to build systems that stick. Perfect for anyone who wants to make lasting changes through small, incremental improvements.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Habits</span>
+                    <span class="tag">Best Seller</span>
+                </div>
+            </div>
+            
+            <!-- Book 2 -->
+            <div class="book-card" data-category="focus">
+                <div class="book-title">Deep Work</div>
+                <div class="book-author">by Cal Newport</div>
+                <div class="rating">⭐ 4.16 / 5</div>
+                <div class="book-description">
+                    Master the art of focused concentration in a distracted world. Newport argues that the ability to perform deep work is becoming increasingly rare and valuable. Learn practical strategies to eliminate distractions and produce your best work.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Focus</span>
+                    <span class="tag">Essential</span>
+                </div>
+            </div>
+            
+            <!-- Book 3 -->
+            <div class="book-card" data-category="time">
+                <div class="book-title">Getting Things Done (GTD)</div>
+                <div class="book-author">by David Allen</div>
+                <div class="rating">⭐ 4.00 / 5</div>
+                <div class="book-description">
+                    The classic productivity system that revolutionized task management. Learn to capture all your tasks, organize them effectively, and clear your mind to focus on what truly matters. A comprehensive framework for staying organized and stress-free.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Time Management</span>
+                    <span class="tag">Classic</span>
+                </div>
+            </div>
+            
+            <!-- Book 4 -->
+            <div class="book-card" data-category="mindset">
+                <div class="book-title">The 7 Habits of Highly Effective People</div>
+                <div class="book-author">by Stephen R. Covey</div>
+                <div class="rating">⭐ 4.16 / 5</div>
+                <div class="book-description">
+                    Timeless principles for personal and professional effectiveness. Covey's character-based approach focuses on being proactive, prioritizing what matters, and creating win-win solutions. A holistic guide to productivity and life balance.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Mindset</span>
+                    <span class="tag">Leadership</span>
+                    <span class="tag">Classic</span>
+                </div>
+            </div>
+            
+            <!-- Book 5 -->
+            <div class="book-card" data-category="mindset">
+                <div class="book-title">Essentialism</div>
+                <div class="book-author">by Greg McKeown</div>
+                <div class="rating">⭐ 4.06 / 5</div>
+                <div class="book-description">
+                    Do less, but better. McKeown teaches you to identify what's truly essential and eliminate everything else. Perfect for anyone feeling overwhelmed by too many commitments. Learn to say no to the trivial and yes to what really matters.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Simplification</span>
+                    <span class="tag">Prioritization</span>
+                </div>
+            </div>
+            
+            <!-- Book 6 -->
+            <div class="book-card" data-category="habits">
+                <div class="book-title">The Power of Habit</div>
+                <div class="book-author">by Charles Duhigg</div>
+                <div class="rating">⭐ 4.13 / 5</div>
+                <div class="book-description">
+                    Discover why habits exist and how to change them. Duhigg explores the science behind habit formation with fascinating stories from business and everyday life. Learn to harness the power of routines to transform your productivity.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Habits</span>
+                    <span class="tag">Neuroscience</span>
+                </div>
+            </div>
+            
+            <!-- Book 7 -->
+            <div class="book-card" data-category="time">
+                <div class="book-title">The ONE Thing</div>
+                <div class="book-author">by Gary Keller</div>
+                <div class="rating">⭐ 4.13 / 5</div>
+                <div class="book-description">
+                    Focus on the single most important task that will make everything else easier or unnecessary. Keller's focusing question helps you cut through clutter and identify what truly drives results. Simple but powerful productivity philosophy.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Focus</span>
+                    <span class="tag">Prioritization</span>
+                </div>
+            </div>
+            
+            <!-- Book 8 -->
+            <div class="book-card" data-category="time">
+                <div class="book-title">Eat That Frog!</div>
+                <div class="book-author">by Brian Tracy</div>
+                <div class="rating">⭐ 3.87 / 5</div>
+                <div class="book-description">
+                    Stop procrastinating and tackle your hardest tasks first. Tracy's practical strategies help you overcome delays and get more done. The "frog" is your most challenging task—eat it first thing in the morning for maximum productivity.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Time Management</span>
+                    <span class="tag">Procrastination</span>
+                </div>
+            </div>
+            
+            <!-- Book 9 -->
+            <div class="book-card" data-category="mindset">
+                <div class="book-title">Four Thousand Weeks</div>
+                <div class="book-author">by Oliver Burkeman</div>
+                <div class="rating">⭐ 4.17 / 5</div>
+                <div class="book-description">
+                    A refreshing take on time management that questions productivity obsession. Burkeman argues we'll never get everything done—and that's okay. Learn to embrace limitations and focus on what truly matters in our limited time on earth.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Philosophy</span>
+                    <span class="tag">Work-Life Balance</span>
+                </div>
+            </div>
+            
+            <!-- Book 10 -->
+            <div class="book-card" data-category="time">
+                <div class="book-title">The 4-Hour Workweek</div>
+                <div class="book-author">by Tim Ferriss</div>
+                <div class="rating">⭐ 3.91 / 5</div>
+                <div class="book-description">
+                    Challenge traditional work assumptions and design your ideal lifestyle. Ferriss shows how to automate, outsource, and streamline to work less while achieving more. A radical approach to lifestyle design and the 80/20 principle.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Lifestyle Design</span>
+                    <span class="tag">Automation</span>
+                </div>
+            </div>
+            
+            <!-- Book 11 -->
+            <div class="book-card" data-category="focus">
+                <div class="book-title">Slow Productivity</div>
+                <div class="book-author">by Cal Newport</div>
+                <div class="rating">⭐ 3.67 / 5</div>
+                <div class="book-description">
+                    Newport's latest work challenges modern productivity culture. Instead of doing more faster, learn to work at a natural pace, focus on quality over quantity, and obsess over what really matters. A counterintuitive approach for sustainable success.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Sustainable Productivity</span>
+                    <span class="tag">2024 Release</span>
+                </div>
+            </div>
+            
+            <!-- Book 12 -->
+            <div class="book-card" data-category="habits">
+                <div class="book-title">Smarter Faster Better</div>
+                <div class="book-author">by Charles Duhigg</div>
+                <div class="rating">⭐ 4.0+ / 5</div>
+                <div class="book-description">
+                    Explore the science of productivity through engaging stories and research. Duhigg reveals how to become more productive without burning out. Learn evidence-based strategies to work smarter, not just harder.
+                </div>
+                <div class="book-tags">
+                    <span class="tag">Science-Based</span>
+                    <span class="tag">Efficiency</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const bookCards = document.querySelectorAll('.book-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filter = button.dataset.filter;
+                
+                // Filter books
+                bookCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
